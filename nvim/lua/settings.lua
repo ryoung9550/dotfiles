@@ -74,4 +74,5 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
-vim.opt.foldmethod = indent
+vim.opt.foldmethod = 'indent'
+vim.opt.foldlevelstart = 99 -- open files fully unfolded
