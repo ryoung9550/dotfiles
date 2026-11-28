@@ -1,5 +1,4 @@
-lspconfig = require 'lspconfig'
-lspconfig.pylsp.setup {
+vim.lsp.config('pylsp', {
   on_attach = custom_attach,
   settings = {
     pylsp = {
@@ -25,4 +24,5 @@ lspconfig.pylsp.setup {
     debounce_text_changes = 200,
   },
   capabilities = capabilities,
-}
+})
+vim.lsp.enable 'pylsp'

@@ -1,5 +1,4 @@
-lspconfig = require 'lspconfig'
-lspconfig.terraformls.setup {
+vim.lsp.config('terraformls', {
   --filetypes = { 'terraform', 'tf' },
   settings = {
     terraform = {
@@ -10,4 +9,5 @@ lspconfig.terraformls.setup {
       downloadSchema = true,
     },
   },
-}
+})
+vim.lsp.enable 'terraformls'
