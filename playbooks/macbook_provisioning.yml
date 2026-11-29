@@ -35,6 +35,7 @@
       - puppetlabs/puppet/ruby@2.7
       - terraform-ls
       - solargraph
+      - gnu-tar
       state: installed
       update_homebrew: yes
 
