@@ -630,6 +630,53 @@ require('lazy').setup({
     end,
   },
 
+  { -- Code outline sidebar
+    'stevearc/aerial.nvim',
+    dependencies = {
+      'nvim-treesitter/nvim-treesitter',
+      'nvim-tree/nvim-web-devicons',
+    },
+    keys = {
+      { '<leader>o', '<cmd>AerialToggle!<CR>', desc = 'Toggle [O]utline' },
+    },
+    opts = {
+      backends = { 'treesitter', 'lsp' },
+      layout = {
+        default_direction = 'right',
+        min_width = 30,
+      },
+      show_guides = true,
+      -- aerial's hcl/terraform query and terraform-ls both report blocks as 'Class'
+      filter_kind = {
+        terraform = { 'Class' },
+      },
+      post_parse_symbol = function(bufnr, item, ctx)
+        if ctx.backend_name ~= 'treesitter' or ctx.lang ~= 'terraform' then
+          return true
+        end
+        -- The treesitter query emits one 'Class' symbol per block label, for nested
+        -- blocks too (dynamic, provisioner). Keep only the first label of top-level
+        -- blocks, named after the full header, e.g. `resource aws_instance.web`.
+        local label = ctx.match.symbol.node:parent()
+        local block = label:parent()
+        if block:parent():parent():type() ~= 'config_file' then
+          return false
+        end
+        local labels = {}
+        for child in block:iter_children() do
+          if child:type() == 'string_lit' then
+            if #labels == 0 and child ~= label then
+              return false
+            end
+            table.insert(labels, (vim.treesitter.get_node_text(child, bufnr):gsub('"', '')))
+          end
+        end
+        item.name = vim.treesitter.get_node_text(block:child(0), bufnr) .. ' ' .. table.concat(labels, '.')
+        return true
+      end,
+    },
+  },
+
   -- The following two comments only work if you have downloaded the kickstart repo, not just copy pasted the
   -- init.lua. If you want these files, they are in the repository, so you can just download them and
   -- place them in the correct locations.
