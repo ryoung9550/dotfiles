@@ -643,7 +643,7 @@ require('lazy').setup({
       backends = { 'treesitter', 'lsp' },
       layout = {
         default_direction = 'right',
-        min_width = 30,
+        min_width = 50,
       },
       show_guides = true,
       -- aerial's hcl/terraform query and terraform-ls both report blocks as 'Class'
