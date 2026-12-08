@@ -36,6 +36,7 @@
       - terraform-ls
       - solargraph
       - gnu-tar
+      - tree-sitter-cli
       state: installed
       update_homebrew: yes
 
