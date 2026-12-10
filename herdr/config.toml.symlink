@@ -1,0 +1,16 @@
+# herdr configuration
+# Link to ~/.config/herdr/config.toml
+# Full reference: the commented defaults herdr ships (see `herdr --help`)
+
+onboarding = false
+
+[theme]
+name = "nord"
+auto_switch = false
+
+[keys]
+# Match tmux: use Ctrl+a as the prefix instead of the default Ctrl+b
+prefix = "ctrl+a"
+
+[ui.toast]
+delivery = "system"
