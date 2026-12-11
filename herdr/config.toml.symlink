@@ -1,6 +1,7 @@
 # herdr configuration
 # Link to ~/.config/herdr/config.toml
-# Full reference: the commented defaults herdr ships (see `herdr --help`)
+# Full reference of defaults: `herdr --default-config`
+# Ported from tmux/tmux.conf.symlink where herdr has an equivalent.
 
 onboarding = false
 
@@ -8,9 +9,59 @@ onboarding = false
 name = "nord"
 auto_switch = false
 
+# Status bar text color (tmux used colour51 cyan). overlay1 is shared with
+# the sidebar, scrollbars and popups, so they change too.
+[theme.custom]
+overlay1 = "#00ffff"
+
 [keys]
 # Match tmux: use Ctrl+a as the prefix instead of the default Ctrl+b
 prefix = "ctrl+a"
+
+# Swap herdr defaults: settings on prefix+g, session navigator on prefix+s
+settings = "prefix+g"
+goto = "prefix+s"
+
+# tmux: bind r source-file (herdr's resize mode moves to prefix+shift+r)
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+
+# tmux: bind | / bind - splits (new panes follow the current cwd by default)
+split_vertical = ["prefix+v", "prefix+|"]
+split_horizontal = "prefix+minus"
+
+# tmux: bind C-h / C-l previous/next window
+previous_tab = ["prefix+p", "prefix+ctrl+h"]
+next_tab = ["prefix+n", "prefix+ctrl+l"]
+
+# tmux: bind H/J/K/L resize-pane
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+
+# tmux: Up/Down fullscreen window trick -> herdr zoom toggle
+zoom = ["prefix+z", "prefix+up", "prefix+down"]
+
+# tmux: bind Escape copy-mode
+copy_mode = ["prefix+[", "prefix+esc"]
+
+[advanced]
+# tmux: history-limit 200000 (herdr limits by bytes, ~100 bytes/line)
+scrollback_limit_bytes = 20000000
+
+[ui]
+# tmux: set-titles-string "#T - #W"
+window_title = "{terminal_title} - {tab}"
+
+# tmux: status-right (spotify, date, host, battery)
+tab_bar_right = [
+  { type = "command", command = "osascript ~/git/dotfiles/applescripts/spotify.scpt", interval_seconds = 5, timeout_seconds = 3 },
+  { type = "datetime", format = "%R %d %b" },
+  { type = "hostname" },
+  # Strip tmux #[fg=...] color codes from the battery script output
+  { type = "command", command = "~/git/dotfiles/bin/battery_indicator.sh | sed 's/#\\[[^]]*\\]//g'", interval_seconds = 30, timeout_seconds = 3 },
+]
 
 [ui.toast]
 delivery = "system"
